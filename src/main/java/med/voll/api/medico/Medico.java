@@ -29,8 +29,10 @@ import med.voll.api.endereco.Endereco;
             @Embedded
             private Endereco endereco;
 
-            public Medico(DadosCadastrosMedico dados) {
+            private Boolean ativo;
 
+            public Medico(DadosCadastrosMedico dados) {
+                this.ativo = true;
                 this.nome = dados.nome();
                 this.email = dados.email();
                 this.telefone = dados.telefone();
@@ -54,4 +56,8 @@ import med.voll.api.endereco.Endereco;
 
             }
 
+            public void excluir() {
+
+                this.ativo = false;
+            }
         }
